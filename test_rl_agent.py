@@ -102,6 +102,13 @@ def test_a_chat_without_a_session_id_is_refused(server):
     assert refused.value.code == 400
 
 
+def test_the_health_check_answers_so_the_platform_sees_the_agent_is_up(server):
+    import urllib.request
+
+    with urllib.request.urlopen(f"http://127.0.0.1:{server[0]}/health") as res:
+        assert res.status == 200
+
+
 def test_a_tool_is_looked_up_on_the_module_when_called_so_the_world_can_replace_it(monkeypatch):
     import asyncio
 

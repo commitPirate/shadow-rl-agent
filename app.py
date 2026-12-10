@@ -85,6 +85,12 @@ class Chat(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def do_GET(self) -> None:
+        # the platform's readiness probe
+        if self.path == "/health":
+            return self._send(200, {"ok": True})
+        self._send(404, {"error": "not found"})
+
     def do_POST(self) -> None:
         if self.path != "/chat":
             return self._send(404, {"error": "not found"})
